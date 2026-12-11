@@ -46,4 +46,4 @@ class GarminApi(private val accessToken: String) {
         )
     }
 }
-```[cite: 14, 17, 18]
+
