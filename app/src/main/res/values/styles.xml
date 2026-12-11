@@ -36,10 +36,20 @@
 
     <style name="OutlineAction" parent="Widget.Material3.Button.OutlinedButton">
         <item name="android:layout_width">match_parent</item>
-        <item name="android:layout_height">48dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:minHeight">52dp</item>
         <item name="android:layout_marginTop">8dp</item>
-        <item name="android:textColor">@color/electric_cyan</item>
-        <item name="strokeColor">@color/stroke_subtle</item>
+        <item name="android:paddingStart">16dp</item>
+        <item name="android:paddingEnd">16dp</item>
+        <item name="android:paddingTop">12dp</item>
+        <item name="android:paddingBottom">12dp</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="strokeColor">@color/electric_cyan</item>
+        <item name="strokeWidth">1.5dp</item>
         <item name="cornerRadius">14dp</item>
     </style>
 </resources>
