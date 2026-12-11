@@ -4,6 +4,7 @@ import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
 import com.ariakas.intervalssync.databinding.ActivityCredentialsBinding
 import com.ariakas.intervalssync.model.Keys
+import com.ariakas.intervalssync.network.GarminApi
 import com.ariakas.intervalssync.network.IntervalsApi
 import com.ariakas.intervalssync.network.RunalyzeApi
 import com.ariakas.intervalssync.network.StravaApi
@@ -27,6 +28,7 @@ class CredentialsActivity : AppCompatActivity() {
         binding.clientId.setText(current.clientId)
         binding.clientSecret.setText(current.clientSecret)
         binding.refreshToken.setText(current.refreshToken)
+        binding.garminToken.setText(current.garminToken)
 
         binding.saveCredentials.setOnClickListener {
             val savedDays = prefs.loadKeys().days
@@ -63,6 +65,16 @@ class CredentialsActivity : AppCompatActivity() {
                 } else {
                     lines.add("⚠ Strava: credenciales incompletas (omitido)")
                 }
+                if (keys.garminToken.isNotBlank()) {
+                    try {
+                        GarminApi(keys.garminToken).test()
+                        lines.add("✅ Garmin token configurado")
+                    } catch (e: Exception) {
+                        lines.add("❌ Garmin: ${e.message}")
+                    }
+                } else {
+                    lines.add("⚠ Garmin: token vacío (omitido)")
+                }
                 runOnUiThread {
                     showStatus(lines.joinToString("\n"))
                     setButtonsEnabled(true)
@@ -82,7 +94,8 @@ class CredentialsActivity : AppCompatActivity() {
             clientId = binding.clientId.text.toString().trim(),
             clientSecret = binding.clientSecret.text.toString().trim(),
             refreshToken = binding.refreshToken.text.toString().trim(),
-            days = days
+            days = days,
+            garminToken = binding.garminToken.text.toString().trim()
         )
     }
 
