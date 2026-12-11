@@ -16,6 +16,45 @@ object Multipart {
         val bytes: ByteArray
     )
 
+    fun activity(
+        boundary: String,
+        file: ByteArray,
+        title: String,
+        includeDataType: Boolean = false,
+        fileName: String = "activity.fit",
+        mimeType: String = "application/octet-stream"
+    ): ByteArray {
+        val lineEnd = "\r\n"
+        val twoHyphens = "--"
+        val out = ByteArrayOutputStream()
+        val dos = DataOutputStream(out)
+
+        if (includeDataType) {
+            dos.writeBytes(twoHyphens + boundary + lineEnd)
+            dos.writeBytes("Content-Disposition: form-data; name=\"data_type\"$lineEnd$lineEnd")
+            dos.writeBytes("fit$lineEnd")
+        }
+
+        if (title.isNotBlank()) {
+            dos.writeBytes(twoHyphens + boundary + lineEnd)
+            dos.writeBytes("Content-Disposition: form-data; name=\"name\"$lineEnd$lineEnd")
+            dos.write(title.toByteArray(Charsets.UTF_8))
+            dos.writeBytes(lineEnd)
+        }
+
+        dos.writeBytes(twoHyphens + boundary + lineEnd)
+        dos.writeBytes(
+            "Content-Disposition: form-data; name=\"file\"; filename=\"$fileName\"$lineEnd"
+        )
+        dos.writeBytes("Content-Type: $mimeType$lineEnd$lineEnd")
+        dos.write(file)
+        dos.writeBytes(lineEnd)
+
+        dos.writeBytes(twoHyphens + boundary + twoHyphens + lineEnd)
+        dos.flush()
+        return out.toByteArray()
+    }
+
     fun post(
         urlString: String,
         headers: Map<String, String> = emptyMap(),
