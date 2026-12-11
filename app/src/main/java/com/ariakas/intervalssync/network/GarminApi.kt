@@ -47,5 +47,3 @@ class GarminApi(private val accessToken: String) {
     }
 }
 ```[cite: 14, 17, 18]
-
-Haz este **Paso 1** y dime cuando esté listo para pasar al **Paso 2**.
