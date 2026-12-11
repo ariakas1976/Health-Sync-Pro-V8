@@ -208,7 +208,7 @@
                 android:id="@+id/chooseFolder"
                 style="@style/OutlineAction"
                 android:layout_width="match_parent"
-                android:layout_height="48dp"
+                android:layout_height="wrap_content"
                 android:layout_marginTop="10dp"
                 android:text="ELEGIR CARPETA"
                 android:textSize="14sp"
@@ -241,7 +241,7 @@
                 android:id="@+id/openCredentials"
                 style="@style/OutlineAction"
                 android:layout_width="match_parent"
-                android:layout_height="48dp"
+                android:layout_height="wrap_content"
                 android:layout_marginTop="10dp"
                 android:text="CLAVES API"
                 android:textSize="14sp"
@@ -251,7 +251,7 @@
                 android:id="@+id/openFormats"
                 style="@style/OutlineAction"
                 android:layout_width="match_parent"
-                android:layout_height="48dp"
+                android:layout_height="wrap_content"
                 android:layout_marginTop="10dp"
                 android:text="FORMATOS DE EXPORTACIÓN"
                 android:textSize="14sp"
@@ -300,6 +300,7 @@
 
                         <ProgressBar
                             android:id="@+id/progressActivities"
+                            style="?android:attr/progressBarStyleHorizontal"
                             android:layout_width="match_parent"
                             android:layout_height="match_parent"
                             android:indeterminate="false"
@@ -341,6 +342,7 @@
 
                         <ProgressBar
                             android:id="@+id/progressHealth"
+                            style="?android:attr/progressBarStyleHorizontal"
                             android:layout_width="match_parent"
                             android:layout_height="match_parent"
                             android:indeterminate="false"
@@ -384,7 +386,7 @@
                 android:id="@+id/logs"
                 style="@style/OutlineAction"
                 android:layout_width="match_parent"
-                android:layout_height="48dp"
+                android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
                 android:text="VER REGISTROS"
                 android:textSize="14sp"
