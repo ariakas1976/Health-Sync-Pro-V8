@@ -17,9 +17,13 @@ data class SyncOptions(
     val strava: Boolean = true,
     val runalyzeActivities: Boolean = true,
     val runalyzeHealth: Boolean = true,
+    val garmin: Boolean = false,
     val drive: Boolean = false,
     val driveUri: String = "",
     val stravaFormat: ExportFormat = ExportFormat.ORIGINAL_FIT,
     val runalyzeFormat: ExportFormat = ExportFormat.ORIGINAL_FIT,
+    val garminFormat: ExportFormat = ExportFormat.ORIGINAL_FIT,
     val driveFormat: ExportFormat = ExportFormat.ORIGINAL_FIT
 )
+```[cite: 14]
+
