@@ -58,6 +58,7 @@ class MainActivity : AppCompatActivity() {
         val options = prefs.loadOptions()
 
         binding.days.setText(keys.days.toString())
+        setupSelectionListeners()
         applyOptionsToUi(options)
         binding.summaryText.text = prefs.summary()
         setProgress("activities", 0, 100)
@@ -95,11 +96,38 @@ class MainActivity : AppCompatActivity() {
         binding.summaryText.text = prefs.summary()
     }
 
+    private fun setupSelectionListeners() {
+        val pairs = listOf(
+            binding.rowStrava to binding.useStrava,
+            binding.rowRunalyzeActivities to binding.useRunalyzeActivities,
+            binding.rowRunalyzeHealth to binding.useRunalyzeHealth,
+            binding.rowGarmin to binding.useGarmin,
+            binding.rowDrive to binding.useDrive
+        )
+        pairs.forEach { (row, checkBox) ->
+            row.setOnClickListener {
+                checkBox.isChecked = !checkBox.isChecked
+            }
+            checkBox.setOnCheckedChangeListener { _, isChecked ->
+                row.isSelected = isChecked
+                row.alpha = if (isChecked) 1.0f else 0.85f
+            }
+        }
+    }
+
     private fun applyOptionsToUi(options: SyncOptions) {
         binding.useStrava.isChecked = options.strava
         binding.useRunalyzeActivities.isChecked = options.runalyzeActivities
         binding.useRunalyzeHealth.isChecked = options.runalyzeHealth
+        binding.useGarmin.isChecked = options.garmin
         binding.useDrive.isChecked = options.drive
+
+        binding.rowStrava.isSelected = options.strava
+        binding.rowRunalyzeActivities.isSelected = options.runalyzeActivities
+        binding.rowRunalyzeHealth.isSelected = options.runalyzeHealth
+        binding.rowGarmin.isSelected = options.garmin
+        binding.rowDrive.isSelected = options.drive
+
         binding.folderPath.text = if (options.driveUri.isBlank()) {
             "Ninguna carpeta seleccionada"
         } else {
@@ -113,6 +141,7 @@ class MainActivity : AppCompatActivity() {
             strava = binding.useStrava.isChecked,
             runalyzeActivities = binding.useRunalyzeActivities.isChecked,
             runalyzeHealth = binding.useRunalyzeHealth.isChecked,
+            garmin = binding.useGarmin.isChecked,
             drive = binding.useDrive.isChecked
         )
     }
@@ -133,6 +162,12 @@ class MainActivity : AppCompatActivity() {
 
         if (keys.intervals.isBlank()) {
             Toast.makeText(this, "Configura primero tu API Key de Intervals.icu", Toast.LENGTH_LONG).show()
+            startActivity(Intent(this, CredentialsActivity::class.java))
+            return
+        }
+
+        if (options.garmin && keys.garminToken.isBlank()) {
+            Toast.makeText(this, "Configura primero el token de Garmin en Claves API", Toast.LENGTH_LONG).show()
             startActivity(Intent(this, CredentialsActivity::class.java))
             return
         }
