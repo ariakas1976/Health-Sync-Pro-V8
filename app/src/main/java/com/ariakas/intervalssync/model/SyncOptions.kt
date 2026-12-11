@@ -25,5 +25,3 @@ data class SyncOptions(
     val garminFormat: ExportFormat = ExportFormat.ORIGINAL_FIT,
     val driveFormat: ExportFormat = ExportFormat.ORIGINAL_FIT
 )
-```[cite: 14]
-
