@@ -7,6 +7,7 @@ import com.ariakas.intervalssync.model.HttpFailure
 import com.ariakas.intervalssync.model.Keys
 import com.ariakas.intervalssync.model.SyncOptions
 import com.ariakas.intervalssync.model.Totals
+import com.ariakas.intervalssync.network.GarminApi
 import com.ariakas.intervalssync.network.IntervalsApi
 import com.ariakas.intervalssync.network.RunalyzeApi
 import com.ariakas.intervalssync.network.StravaApi
@@ -39,9 +40,11 @@ class SyncManager(
         val intervals = IntervalsApi(keys.intervals)
         val runalyze = RunalyzeApi(keys.runalyze)
         val strava = StravaApi(keys)
+        val garmin = GarminApi(keys.garminToken)
 
         val activityTotals = Totals()
-        val needsActivities = options.strava || options.runalyzeActivities || options.drive
+        val needsActivities =
+            options.strava || options.runalyzeActivities || options.garmin || options.drive
 
         if (needsActivities) {
             val activities: List<IntervalsApi.ActivityItem> = intervals.activities(start, end)
@@ -90,6 +93,23 @@ class SyncManager(
                         } catch (e: Exception) {
                             activityTotals.errors++
                             log(diagnostic(activity.id, "runalyze", e, null))
+                        }
+                    } else {
+                        activityTotals.skipped++
+                    }
+                }
+
+                if (options.garmin) {
+                    val key = "activity|garmin|${activity.id}|${options.garminFormat.name}"
+                    if (!store.isDone(key)) {
+                        try {
+                            val file = getFileFor(options.garminFormat)
+                            garmin.uploadActivity(file, activity.name, options.garminFormat)
+                            store.markDone(key)
+                            activityTotals.sent++
+                        } catch (e: Exception) {
+                            activityTotals.errors++
+                            log(diagnostic(activity.id, "garmin", e, null))
                         }
                     } else {
                         activityTotals.skipped++
