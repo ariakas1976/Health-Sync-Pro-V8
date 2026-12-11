@@ -54,41 +54,155 @@
                 style="@style/CardTitle"
                 android:text="Destinos de sincronización" />
 
-            <CheckBox
-                android:id="@+id/useStrava"
+            <LinearLayout
+                android:id="@+id/rowStrava"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:paddingVertical="8dp"
-                android:text="Strava (Actividades)"
-                android:textColor="@color/text_primary"
-                android:textSize="15sp" />
+                android:layout_marginTop="8dp"
+                android:background="@drawable/service_item_bg"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingHorizontal="10dp"
+                android:paddingVertical="4dp">
 
-            <CheckBox
-                android:id="@+id/useRunalyzeActivities"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:paddingVertical="8dp"
-                android:text="Runalyze (Actividades)"
-                android:textColor="@color/text_primary"
-                android:textSize="15sp" />
+                <ImageView
+                    android:id="@+id/logoStrava"
+                    android:layout_width="26dp"
+                    android:layout_height="26dp"
+                    android:layout_marginEnd="10dp"
+                    android:contentDescription="Logo Strava"
+                    android:src="@drawable/ic_logo_strava" />
 
-            <CheckBox
-                android:id="@+id/useRunalyzeHealth"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:paddingVertical="8dp"
-                android:text="Runalyze (Salud / Wellness)"
-                android:textColor="@color/text_primary"
-                android:textSize="15sp" />
+                <CheckBox
+                    android:id="@+id/useStrava"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:paddingVertical="8dp"
+                    android:text="Strava (Actividades)"
+                    android:textColor="@color/text_primary"
+                    android:textSize="15sp" />
+            </LinearLayout>
 
-            <CheckBox
-                android:id="@+id/useDrive"
+            <LinearLayout
+                android:id="@+id/rowRunalyzeActivities"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:paddingVertical="8dp"
-                android:text="Carpeta local / Drive"
-                android:textColor="@color/text_primary"
-                android:textSize="15sp" />
+                android:layout_marginTop="8dp"
+                android:background="@drawable/service_item_bg"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingHorizontal="10dp"
+                android:paddingVertical="4dp">
+
+                <ImageView
+                    android:id="@+id/logoRunalyzeActivities"
+                    android:layout_width="26dp"
+                    android:layout_height="26dp"
+                    android:layout_marginEnd="10dp"
+                    android:contentDescription="Logo Runalyze"
+                    android:src="@drawable/ic_logo_runalyze" />
+
+                <CheckBox
+                    android:id="@+id/useRunalyzeActivities"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:paddingVertical="8dp"
+                    android:text="Runalyze (Actividades)"
+                    android:textColor="@color/text_primary"
+                    android:textSize="15sp" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/rowRunalyzeHealth"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/service_item_bg"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingHorizontal="10dp"
+                android:paddingVertical="4dp">
+
+                <ImageView
+                    android:id="@+id/logoRunalyzeHealth"
+                    android:layout_width="26dp"
+                    android:layout_height="26dp"
+                    android:layout_marginEnd="10dp"
+                    android:contentDescription="Logo Runalyze Salud"
+                    android:src="@drawable/ic_logo_runalyze" />
+
+                <CheckBox
+                    android:id="@+id/useRunalyzeHealth"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:paddingVertical="8dp"
+                    android:text="Runalyze (Salud / Wellness)"
+                    android:textColor="@color/text_primary"
+                    android:textSize="15sp" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/rowGarmin"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/service_item_bg"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingHorizontal="10dp"
+                android:paddingVertical="4dp">
+
+                <ImageView
+                    android:id="@+id/logoGarmin"
+                    android:layout_width="26dp"
+                    android:layout_height="26dp"
+                    android:layout_marginEnd="10dp"
+                    android:contentDescription="Logo Garmin"
+                    android:src="@drawable/ic_logo_garmin" />
+
+                <CheckBox
+                    android:id="@+id/useGarmin"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:paddingVertical="8dp"
+                    android:text="Garmin (Subir actividades)"
+                    android:textColor="@color/text_primary"
+                    android:textSize="15sp" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/rowDrive"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/service_item_bg"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingHorizontal="10dp"
+                android:paddingVertical="4dp">
+
+                <ImageView
+                    android:id="@+id/logoDrive"
+                    android:layout_width="26dp"
+                    android:layout_height="26dp"
+                    android:layout_marginEnd="10dp"
+                    android:contentDescription="Logo Carpeta / Drive"
+                    android:src="@drawable/ic_logo_drive" />
+
+                <CheckBox
+                    android:id="@+id/useDrive"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:paddingVertical="8dp"
+                    android:text="Carpeta local / Drive"
+                    android:textColor="@color/text_primary"
+                    android:textSize="15sp" />
+            </LinearLayout>
 
             <Button
                 android:id="@+id/chooseFolder"
