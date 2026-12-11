@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="bg">#070D17</color>
+    <color name="surface">#101A2B</color>
+    <color name="surface_alt">#162238</color>
+    <color name="stroke_subtle">#24344D</color>
+
+    <color name="neon_mint">#1CE8B5</color>
+    <color name="electric_cyan">#18C5FF</color>
+    <color name="amber_gold">#FFB020</color>
+    <color name="neon_violet">#C84BFF</color>
+    <color name="coral_alert">#FF5C77</color>
+
+    <color name="neon_green">@color/neon_mint</color>
+    <color name="electric_blue">@color/electric_cyan</color>
+    <color name="neon_purple">@color/neon_violet</color>
+    <color name="danger">@color/coral_alert</color>
+
+    <color name="text_primary">#F4F8FF</color>
+    <color name="text_secondary">#94A3B8</color>
+</resources>
