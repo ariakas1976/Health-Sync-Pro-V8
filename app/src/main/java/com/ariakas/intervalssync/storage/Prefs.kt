@@ -16,7 +16,8 @@ class Prefs(context: Context) {
             clientId = sp.getString("clientId", "") ?: "",
             clientSecret = sp.getString("clientSecret", "") ?: "",
             refreshToken = sp.getString("refreshToken", "") ?: "",
-            days = sp.getInt("days", 14).coerceIn(1, 3650)
+            days = sp.getInt("days", 14).coerceIn(1, 3650),
+            garminToken = sp.getString("garminToken", "") ?: ""
         )
     }
 
@@ -28,6 +29,7 @@ class Prefs(context: Context) {
             .putString("clientSecret", keys.clientSecret)
             .putString("refreshToken", keys.refreshToken)
             .putInt("days", keys.days.coerceIn(1, 3650))
+            .putString("garminToken", keys.garminToken)
             .apply()
     }
 
@@ -36,10 +38,12 @@ class Prefs(context: Context) {
             strava = sp.getBoolean("useStrava", true),
             runalyzeActivities = sp.getBoolean("useRunalyzeActivities", true),
             runalyzeHealth = sp.getBoolean("useRunalyzeHealth", true),
+            garmin = sp.getBoolean("useGarmin", false),
             drive = sp.getBoolean("useDrive", false),
             driveUri = sp.getString("driveUri", "") ?: "",
             stravaFormat = ExportFormat.fromName(sp.getString("stravaFormat", ExportFormat.ORIGINAL_FIT.name)),
             runalyzeFormat = ExportFormat.fromName(sp.getString("runalyzeFormat", ExportFormat.ORIGINAL_FIT.name)),
+            garminFormat = ExportFormat.fromName(sp.getString("garminFormat", ExportFormat.ORIGINAL_FIT.name)),
             driveFormat = ExportFormat.fromName(sp.getString("driveFormat", ExportFormat.ORIGINAL_FIT.name))
         )
     }
@@ -49,10 +53,12 @@ class Prefs(context: Context) {
             .putBoolean("useStrava", options.strava)
             .putBoolean("useRunalyzeActivities", options.runalyzeActivities)
             .putBoolean("useRunalyzeHealth", options.runalyzeHealth)
+            .putBoolean("useGarmin", options.garmin)
             .putBoolean("useDrive", options.drive)
             .putString("driveUri", options.driveUri)
             .putString("stravaFormat", options.stravaFormat.name)
             .putString("runalyzeFormat", options.runalyzeFormat.name)
+            .putString("garminFormat", options.garminFormat.name)
             .putString("driveFormat", options.driveFormat.name)
             .apply()
     }
